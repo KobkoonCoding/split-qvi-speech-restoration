@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Speech restoration by a golden ratio hybrid projection algorithm: listening examples</title>
+<style>
+  :root { --fg:#1d1d1f; --muted:#5f6368; --bg:#ffffff; --card:#f5f6f8; --line:#dde1e6; --link:#1a56b0; }
+  @media (prefers-color-scheme: dark) {
+    :root { --fg:#e8eaed; --muted:#a0a4a8; --bg:#16181b; --card:#22252a; --line:#33373d; --link:#8ab4f8; }
+  }
+  body { margin:0; background:var(--bg); color:var(--fg);
+         font:16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width:720px; margin:0 auto; padding:32px 16px 48px; }
+  h1 { font-size:1.35rem; margin:0 0 4px; }
+  p.lead { color:var(--muted); margin:0 0 12px; }
+  section { background:var(--card); border:1px solid var(--line); border-radius:10px;
+            padding:18px 18px 8px; margin-bottom:20px; scroll-margin-top:16px; }
+  section:target { border-color:var(--link); box-shadow:0 0 0 1px var(--link); }
+  h2 { font-size:1.1rem; margin:0 0 12px; }
+  .row { margin-bottom:14px; }
+  .row span { display:block; font-weight:600; margin-bottom:4px; }
+  .row small { font-weight:400; color:var(--muted); }
+  audio { width:100%; }
+  a { color:var(--link); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Listening examples</h1>
+  <p class="lead">Speech restoration with Algorithm&nbsp;1 of the paper &ldquo;A Self-Adaptive Golden Ratio Hybrid Projection Algorithm for Split Quasi-Variational Inequalities with Multiple Output Sets and Non-Lipschitz Pseudomonotone Operators&rdquo; (Section&nbsp;6.3). Each recording is a whole utterance, sampled at 8&nbsp;kHz.</p>
+  <p class="lead">The speech passes through a short recording channel (a two-tap filter), is clipped by the converter and is then sent in packets of 20&nbsp;ms, some of which are lost. At the mild level about 2% of the samples are clipped and 5% of the packets are lost; at the severe level about 5% and 10%. The restored signal is the signal closest to the prior estimate among all signals that agree with the received data. The signal-to-noise ratio (SNR) is measured against the original.</p>
+
+  <section id="male-mild">
+    <h2>Mild level, male speaker 2830</h2>
+    <div class="row"><span>Original</span><audio controls preload="none" src="audio/male-mild_clean.wav"></audio></div>
+    <div class="row"><span>Observed: 1.9% of the samples clipped and 4.9% lost in 20&nbsp;ms packets <small>(SNR 10.85 dB)</small></span><audio controls preload="none" src="audio/male-mild_observed.wav"></audio></div>
+    <div class="row"><span>Least-squares declipping (comparison) <small>(SNR 13.91 dB)</small></span><audio controls preload="none" src="audio/male-mild_least_squares.wav"></audio></div>
+    <div class="row"><span>A-SPADE sparsity-based declipping, used as the prior estimate <small>(SNR 15.03 dB)</small></span><audio controls preload="none" src="audio/male-mild_prior.wav"></audio></div>
+    <div class="row"><span>Restored by Algorithm&nbsp;1 from the A-SPADE prior <small>(SNR 15.07 dB)</small></span><audio controls preload="none" src="audio/male-mild_restored.wav"></audio></div>
+  </section>
+  <section id="male-severe">
+    <h2>Severe level, male speaker 2830</h2>
+    <div class="row"><span>Original</span><audio controls preload="none" src="audio/male-severe_clean.wav"></audio></div>
+    <div class="row"><span>Observed: 4.5% of the samples clipped and 9.9% lost in 20&nbsp;ms packets <small>(SNR 7.14 dB)</small></span><audio controls preload="none" src="audio/male-severe_observed.wav"></audio></div>
+    <div class="row"><span>Least-squares declipping (comparison) <small>(SNR 10.02 dB)</small></span><audio controls preload="none" src="audio/male-severe_least_squares.wav"></audio></div>
+    <div class="row"><span>A-SPADE sparsity-based declipping, used as the prior estimate <small>(SNR 10.82 dB)</small></span><audio controls preload="none" src="audio/male-severe_prior.wav"></audio></div>
+    <div class="row"><span>Restored by Algorithm&nbsp;1 from the A-SPADE prior <small>(SNR 10.88 dB)</small></span><audio controls preload="none" src="audio/male-severe_restored.wav"></audio></div>
+  </section>
+  <section id="female-mild">
+    <h2>Mild level, female speaker 3575</h2>
+    <div class="row"><span>Original</span><audio controls preload="none" src="audio/female-mild_clean.wav"></audio></div>
+    <div class="row"><span>Observed: 1.9% of the samples clipped and 5.1% lost in 20&nbsp;ms packets <small>(SNR 10.86 dB)</small></span><audio controls preload="none" src="audio/female-mild_observed.wav"></audio></div>
+    <div class="row"><span>Least-squares declipping (comparison) <small>(SNR 14.94 dB)</small></span><audio controls preload="none" src="audio/female-mild_least_squares.wav"></audio></div>
+    <div class="row"><span>A-SPADE sparsity-based declipping, used as the prior estimate <small>(SNR 16.53 dB)</small></span><audio controls preload="none" src="audio/female-mild_prior.wav"></audio></div>
+    <div class="row"><span>Restored by Algorithm&nbsp;1 from the A-SPADE prior <small>(SNR 16.58 dB)</small></span><audio controls preload="none" src="audio/female-mild_restored.wav"></audio></div>
+  </section>
+  <section id="female-severe">
+    <h2>Severe level, female speaker 3575</h2>
+    <div class="row"><span>Original</span><audio controls preload="none" src="audio/female-severe_clean.wav"></audio></div>
+    <div class="row"><span>Observed: 4.8% of the samples clipped and 10.0% lost in 20&nbsp;ms packets <small>(SNR 8.99 dB)</small></span><audio controls preload="none" src="audio/female-severe_observed.wav"></audio></div>
+    <div class="row"><span>Least-squares declipping (comparison) <small>(SNR 12.08 dB)</small></span><audio controls preload="none" src="audio/female-severe_least_squares.wav"></audio></div>
+    <div class="row"><span>A-SPADE sparsity-based declipping, used as the prior estimate <small>(SNR 13.99 dB)</small></span><audio controls preload="none" src="audio/female-severe_prior.wav"></audio></div>
+    <div class="row"><span>Restored by Algorithm&nbsp;1 from the A-SPADE prior <small>(SNR 14.10 dB)</small></span><audio controls preload="none" src="audio/female-severe_restored.wav"></audio></div>
+  </section>
+
+  <section id="license">
+    <h2>Source and license</h2>
+    <p><b>Source.</b> The original recordings are the utterances 2830-3979-0003 (LibriVox reader &ldquo;Tim Perkins&rdquo;), 3575-170457-0000 (LibriVox reader &ldquo;supergirl&rdquo;) from the test-clean subset of the <a href="https://www.openslr.org/12">LibriSpeech ASR corpus</a> (OpenSLR resource 12) by Vassil Panayotov, Guoguo Chen, Daniel Povey and Sanjeev Khudanpur. LibriSpeech is derived from public-domain audiobooks of the <a href="https://librivox.org/">LibriVox</a> project.</p>
+    <p><b>Reference.</b> V. Panayotov, G. Chen, D. Povey, S. Khudanpur, &ldquo;Librispeech: an ASR corpus based on public domain audio books,&rdquo; Proc. IEEE ICASSP 2015, pp. 5206&ndash;5210, <a href="https://doi.org/10.1109/ICASSP.2015.7178964">doi:10.1109/ICASSP.2015.7178964</a>.</p>
+    <p><b>License.</b> LibriSpeech is licensed under the <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International License (CC BY 4.0)</a>. All audio on this page is shared under the same license.</p>
+    <p><b>Changes.</b> The recordings were resampled from 16&nbsp;kHz to 8&nbsp;kHz and scaled to the peak value 0.95 (&ldquo;Original&rdquo;); filtered by a two-tap channel, clipped and hit by packet loss (&ldquo;Observed&rdquo;); and processed by least-squares declipping, by A-SPADE and by Algorithm&nbsp;1. The creators of LibriSpeech and the LibriVox readers do not endorse this work.</p>
+    <p><b>Code.</b> <a href="https://github.com/KobkoonCoding/split-qvi-speech-restoration">github.com/KobkoonCoding/split-qvi-speech-restoration</a></p>
+  </section>
+</main>
+</body>
+</html>
