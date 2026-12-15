@@ -46,8 +46,9 @@ def main() -> None:
             "section{margin-bottom:2em}</style></head><body>"
             "<h1>Speech restoration with a golden ratio hybrid projection algorithm: listening examples</h1>"
             "<p>Speech from the LibriSpeech test-clean corpus (CC BY 4.0), resampled to 8 kHz, passed through a two-tap "
-            "channel, clipped and hit by 20 ms packet loss. Moderate level: 2% of the samples clipped and 5% of the packets "
-            "lost; severe level: 5% and 10%.</p>" + "".join(sections) + "</body></html>")
+            "channel, clipped, and sent in interleaved packets, so that lost packets remove isolated samples. Moderate "
+            "level: 2% of the samples of the channel output clipped and 20% of the samples lost; severe level: 5% and "
+            "30%.</p>" + "".join(sections) + "</body></html>")
     (SITE / "index.html").write_text(html, encoding="utf8")
     print(f"wrote {SITE} with {len(rows)} problems")
 

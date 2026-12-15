@@ -2,7 +2,7 @@
 
 fig_speech_conv.pdf: ||x_n - p|| / ||a - p|| against operator evaluations, c = 1/phi and c = 0, every instance.
 fig_speech_rate.pdf: best residual min_{n<m} R_n and the bound of Theorem 4.2 (one instance), and their ratio (all).
-fig_speech_wave.pdf: waveform excerpts with a lost packet and clipped samples.
+fig_speech_wave.pdf: waveform excerpts with lost and clipped samples.
 fig_speech_spec.pdf: spectrograms of the clean, observed and restored signals.
 """
 from __future__ import annotations
@@ -125,8 +125,9 @@ def _runs(mask: np.ndarray) -> list[tuple[int, int]]:
 
 
 def spectrograms() -> None:
-    """0.6 s of the severe female problem around the lost packet that holds the most speech energy; lost packets are
-    boxed in every panel. A 16 ms analysis window resolves the 20 ms gaps."""
+    """0.6 s of the severe female problem around the run of lost samples that holds the most speech energy. With
+    packets longer than one sample the lost packets are boxed in every panel (a 16 ms analysis window resolves 20 ms
+    gaps); with interleaving (isolated lost samples) no boxes are drawn."""
     inst = next(i for i in instances("evaluation") if i.level == "severe" and i.recording.sex == "F")
     sig = np.load(CACHE / f"signals_{inst.name}.npz")
     lost_all = ~load(inst).obs.received
@@ -167,13 +168,13 @@ def competitors() -> None:
             c = np.load(CACHE / f"curve_{method}_{inst.name}.npz")
             keep = c["calls"] <= CAP
             ax.loglog(c["calls"][keep], c["err"][keep], color=color, ls=ls, lw=1, label=name)
-        ax.axhline(1e-3, color="0.6", lw=0.5)
+        ax.axhline(1e-3, color="k", lw=0.7, ls=(0, (8, 4)))
         ax.set_title(f"({'abcd'[k]}) {label(inst)}")
         ax.grid(True, which="major", lw=0.3)
     for ax in axes[-1]:
         ax.set_xlabel("operator evaluations")
     for ax in axes[:, 0]:
-        ax.set_ylabel(r"$\|x_k-p\|/\|a-p\|$")
+        ax.set_ylabel(r"$\|x_n-p\|/\|a-p\|$")
     axes[0, 0].legend(loc="lower left", ncol=2)
     fig.tight_layout()
     fig.savefig(FIGS / "fig_speech_comp.pdf")

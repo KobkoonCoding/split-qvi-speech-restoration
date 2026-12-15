@@ -1,6 +1,6 @@
 {
   "title": "split-qvi-speech-restoration: code and data for 'A Self-Adaptive Golden Ratio Hybrid Projection Algorithm for Split Quasi-Variational Inequalities with Multiple Output Sets and Non-Lipschitz Pseudomonotone Operators'",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "upload_type": "software",
   "license": "MIT",
   "description": "Code and stored results that reproduce the numerical experiments of the paper 'A Self-Adaptive Golden Ratio Hybrid Projection Algorithm for Split Quasi-Variational Inequalities with Multiple Output Sets and Non-Lipschitz Pseudomonotone Operators'. The scripts produce the tables and figures of its section on numerical experiments. The speech recordings are derived from the LibriSpeech corpus (https://www.openslr.org/12) and are under the CC BY 4.0 license; the code is under the MIT license.",

@@ -29,33 +29,33 @@
 <main>
   <h1>Listening examples</h1>
   <p class="lead">Speech restoration with Algorithm&nbsp;1 of the paper &ldquo;A Self-Adaptive Golden Ratio Hybrid Projection Algorithm for Split Quasi-Variational Inequalities with Multiple Output Sets and Non-Lipschitz Pseudomonotone Operators&rdquo; (Section&nbsp;7.3). Each recording is a whole utterance, sampled at 8&nbsp;kHz.</p>
-  <p class="lead">The speech passes through a short recording channel (a two-tap filter), is clipped by the converter and is then sent in packets, some of which are lost. The samples are interleaved over the packets, so a lost packet removes isolated samples. At the moderate level 1.6% of the samples are clipped and 20% are lost; at the severe level 3.5% and 30%. The prior estimate fills the clipped and lost samples of the received recording by autoregressive interpolation; the restored signal is the signal closest to it among all signals that agree with the received data. The signal-to-noise ratio (SNR) is measured against the original.</p>
+  <p class="lead">The speech passes through a short recording channel (a two-tap filter), is clipped by the converter and is then sent in packets, some of which are lost. The samples are interleaved over the packets, so a lost packet removes isolated samples. At the moderate level the clipping level is set so that 2% of the samples of the channel output are clipped, and 20% of the samples are lost; at the severe level the shares are 5% and 30%. The prior estimate fills the clipped and lost samples of the received recording by autoregressive interpolation; the restored signal is the signal closest to it among all signals that agree with the received data. The signal-to-noise ratio (SNR) is measured against the original.</p>
 
   <section id="male-moderate">
     <h2>Moderate level, male speaker 2830</h2>
     <div class="row"><span>Original</span><audio controls preload="none" src="audio/male-moderate_clean.wav"></audio></div>
-    <div class="row"><span>Observed: 1.6% of the samples clipped and 20% of the samples lost <small>(SNR 3.15 dB)</small></span><audio controls preload="none" src="audio/male-moderate_observed.wav"></audio></div>
+    <div class="row"><span>Observed: 2% of the channel output clipped and 20% of the samples lost <small>(SNR 3.15 dB)</small></span><audio controls preload="none" src="audio/male-moderate_observed.wav"></audio></div>
     <div class="row"><span>Prior estimate (autoregressive interpolation) <small>(SNR 13.30 dB)</small></span><audio controls preload="none" src="audio/male-moderate_prior.wav"></audio></div>
     <div class="row"><span>Restored by Algorithm&nbsp;1 <small>(SNR 14.98 dB)</small></span><audio controls preload="none" src="audio/male-moderate_restored.wav"></audio></div>
   </section>
   <section id="male-severe">
     <h2>Severe level, male speaker 2830</h2>
     <div class="row"><span>Original</span><audio controls preload="none" src="audio/male-severe_clean.wav"></audio></div>
-    <div class="row"><span>Observed: 3.5% of the samples clipped and 30% of the samples lost <small>(SNR 1.91 dB)</small></span><audio controls preload="none" src="audio/male-severe_observed.wav"></audio></div>
+    <div class="row"><span>Observed: 5% of the channel output clipped and 30% of the samples lost <small>(SNR 1.91 dB)</small></span><audio controls preload="none" src="audio/male-severe_observed.wav"></audio></div>
     <div class="row"><span>Prior estimate (autoregressive interpolation) <small>(SNR 8.78 dB)</small></span><audio controls preload="none" src="audio/male-severe_prior.wav"></audio></div>
     <div class="row"><span>Restored by Algorithm&nbsp;1 <small>(SNR 10.67 dB)</small></span><audio controls preload="none" src="audio/male-severe_restored.wav"></audio></div>
   </section>
   <section id="female-moderate">
     <h2>Moderate level, female speaker 3575</h2>
     <div class="row"><span>Original</span><audio controls preload="none" src="audio/female-moderate_clean.wav"></audio></div>
-    <div class="row"><span>Observed: 1.6% of the samples clipped and 20% of the samples lost <small>(SNR 3.18 dB)</small></span><audio controls preload="none" src="audio/female-moderate_observed.wav"></audio></div>
+    <div class="row"><span>Observed: 2% of the channel output clipped and 20% of the samples lost <small>(SNR 3.18 dB)</small></span><audio controls preload="none" src="audio/female-moderate_observed.wav"></audio></div>
     <div class="row"><span>Prior estimate (autoregressive interpolation) <small>(SNR 12.88 dB)</small></span><audio controls preload="none" src="audio/female-moderate_prior.wav"></audio></div>
     <div class="row"><span>Restored by Algorithm&nbsp;1 <small>(SNR 16.27 dB)</small></span><audio controls preload="none" src="audio/female-moderate_restored.wav"></audio></div>
   </section>
   <section id="female-severe">
     <h2>Severe level, female speaker 3575</h2>
     <div class="row"><span>Original</span><audio controls preload="none" src="audio/female-severe_clean.wav"></audio></div>
-    <div class="row"><span>Observed: 3.5% of the samples clipped and 30% of the samples lost <small>(SNR 1.92 dB)</small></span><audio controls preload="none" src="audio/female-severe_observed.wav"></audio></div>
+    <div class="row"><span>Observed: 5% of the channel output clipped and 30% of the samples lost <small>(SNR 1.92 dB)</small></span><audio controls preload="none" src="audio/female-severe_observed.wav"></audio></div>
     <div class="row"><span>Prior estimate (autoregressive interpolation) <small>(SNR 9.74 dB)</small></span><audio controls preload="none" src="audio/female-severe_prior.wav"></audio></div>
     <div class="row"><span>Restored by Algorithm&nbsp;1 <small>(SNR 12.22 dB)</small></span><audio controls preload="none" src="audio/female-severe_restored.wav"></audio></div>
   </section>

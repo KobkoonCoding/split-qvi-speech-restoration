@@ -26,7 +26,7 @@ from .model import AMPLITUDE
 
 @dataclass(frozen=True)
 class PriorSpec:
-    clipped: str = "ar"  # "ar", "spline" or "spade"; AR was chosen on the tuning recordings
+    clipped: str = "ar"  # "ar", "spline" or "spade"; the experiments read their choice from tuning_prior.json
     order: int = 32  # AR order
     context: int = 400  # samples on each side used to fit the AR model
     tolerance: float = 1e-3  # a sample after a gap is filled while the gap affects it by more than this share
