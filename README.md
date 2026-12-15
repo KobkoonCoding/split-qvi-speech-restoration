@@ -27,10 +27,11 @@ Code and stored results for the numerical experiments of the paper
 |---|---|---|
 | Table 1 | `python -m experiments.competitors.make_param_table` | `results/competitors/tab_params.tex` |
 | Table 2, Fig. 1 | `python -m experiments.examples.general_runs` then `python -m experiments.examples.general_report` | `results/examples/tab_general.tex`, `fig_general.pdf` |
-| Runs with $c=0$ and the rate bound (Section 7.2) | `python -m experiments.examples.runs` then `python -m experiments.examples.report` | `results/examples/ex1_runs.csv`, `numbers_examples.tex` |
+| Numbers in the text of Section 7.2 | `python -m experiments.examples.runs` then `python -m experiments.examples.report` | `results/examples/numbers_examples.tex` |
 | Table 3 | in `experiments/speech`: `python convergence.py`, `python competitors.py`, `python tables_methods.py` | `results/speech/tab_speech_methods.tex` |
 | Fig. 2 | in `experiments/speech`: `python figures.py` | `results/speech/figures/fig_speech_comp.pdf` |
 | Table 4 | in `experiments/speech`: `python priors.py evaluation`, `python tables.py` | `results/speech/tab_speech_snr.tex` |
+| Numbers in the text of Section 7.3 | in `experiments/speech`: `python tables.py` | `results/speech/numbers_speech*.tex` |
 | Fig. 3 | in `experiments/speech`: `python figures.py` | `results/speech/figures/fig_speech_wave.pdf` |
 | Listening page | in `experiments/speech`: `python listening.py` (WAV files) | `docs/` |
 
