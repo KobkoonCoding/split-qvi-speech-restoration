@@ -31,7 +31,8 @@ PRIORS = {"spline": "spline", "ar": "ar", "aspade": "spade"}
 
 def _spec(kind: str) -> prior.PriorSpec:
     base = prior_spec()  # AR order and context chosen on the tuning recordings; used for the packet concealment
-    return prior.PriorSpec(clipped=kind, order=base.order, context=base.context, tolerance=base.tolerance)
+    return prior.PriorSpec(clipped=kind, order=base.order, context=base.context, tolerance=base.tolerance,
+                           lost=base.lost)
 
 
 def _scores(sig: np.ndarray, clean: np.ndarray, received: np.ndarray) -> dict:

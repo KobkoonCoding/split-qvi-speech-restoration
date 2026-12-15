@@ -11,7 +11,7 @@ from common import RESULTS
 METHODS = (("golden", "Alg.~1"), ("thuy_toan", "TT"), ("alakoya_mann", "AM1"), ("alakoya_tseng", "AM2"),
            ("agwu", "ASU"))
 LEVELS = ("0.1", "0.01")
-PROBLEMS = (("mild", "2830", "male 2830"), ("mild", "3575", "female 3575"),
+PROBLEMS = (("moderate", "2830", "male 2830"), ("moderate", "3575", "female 3575"),
             ("severe", "2830", "male 2830"), ("severe", "3575", "female 3575"))
 
 

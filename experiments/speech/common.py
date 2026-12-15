@@ -46,10 +46,12 @@ LISTENING = ROOT / "listening"
 
 WORKERS = int(os.environ.get("SPEECH_WORKERS", "4"))  # worker processes per pool (machine is shared)
 BETA = 0.5  # recording channel (x_i + beta x_{i-1}) / (1 + beta)
-LEVELS = {"mild": (0.02, 0.05), "severe": (0.05, 0.10)}  # (clip share, packet loss share)
+LEVELS = {"moderate": (0.02, 0.20), "severe": (0.05, 0.30)}  # (clip share, loss share); chosen in pilot_levels.py
+PACKET = 1  # interleaving: each lost packet removes isolated samples (Perkins, Hodson and Hardman 1998)
 CHOICE_FILE = RESULTS / "tuning_choice.json"
 PRIOR_FILE = RESULTS / "tuning_prior.json"
-PRIOR_VARIANTS = [prior.PriorSpec(clipped=k, order=o) for k in ("spline", "ar") for o in (16, 32)]
+PRIOR_VARIANTS = [prior.PriorSpec(clipped=k, order=o, lost=d) for k in ("spline", "ar") for o in (16, 32)
+                  for d in ("speech", "recorded")]
 
 
 @dataclass(frozen=True)
@@ -67,7 +69,7 @@ class Instance:
 
     def spec(self) -> chain.ChainSpec:
         clip, loss = LEVELS[self.level]
-        return chain.ChainSpec(filter=chain.Filter.two_tap(BETA), clip_share=clip, loss_share=loss)
+        return chain.ChainSpec(filter=chain.Filter.two_tap(BETA), clip_share=clip, loss_share=loss, packet=PACKET)
 
 
 @dataclass(frozen=True)
@@ -85,7 +87,7 @@ def instances(role: str) -> list[Instance]:
 def prior_spec() -> prior.PriorSpec:
     """The prior estimate chosen by tune.py (stage 1) on the tuning recordings."""
     values = json.loads(PRIOR_FILE.read_text(encoding="utf8"))
-    return prior.PriorSpec(clipped=values["clipped"], order=values["order"])
+    return prior.PriorSpec(clipped=values["clipped"], order=values["order"], lost=values.get("lost", "speech"))
 
 
 def load(instance: Instance, spec: prior.PriorSpec | None = None) -> Loaded:

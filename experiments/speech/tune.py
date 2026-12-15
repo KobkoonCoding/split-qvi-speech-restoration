@@ -1,6 +1,7 @@
 """Choices made on the tuning instances (speakers not used in the evaluation).
 
-Stage 1, the prior estimate: clipped samples by spline or AR, AR order 16 or 32. Criterion: the largest median SNR of
+Stage 1, the prior estimate: clipped samples by spline or AR, AR order 16 or 32, lost samples interpolated in the
+speech or in the recorded domain. Criterion: the largest median SNR of
 p = P_Omega(a) (computed by Clarabel). Writes results/speech/tuning_prior.csv and tuning_prior.json.
 
 Stage 2, Algorithm 1 (lam_bar, sigma, delta) and the Student t factor. Criterion: the median, over the four tuning instances, of the operator evaluations needed to reach
@@ -74,7 +75,7 @@ def prior_row(index: int, variant: int) -> dict:
     spec = PRIOR_VARIANTS[variant]
     loaded = load(instances("tuning")[index], spec)
     p = reference.closest(loaded.obs, loaded.anchor)
-    return {"instance": loaded.instance.name, "clipped": spec.clipped, "order": spec.order,
+    return {"instance": loaded.instance.name, "clipped": spec.clipped, "order": spec.order, "lost": spec.lost,
             "snr_prior": metrics.snr(loaded.anchor, loaded.clean), "snr_p": metrics.snr(p, loaded.clean)}
 
 
@@ -84,11 +85,14 @@ def choose_prior() -> None:
     with ProcessPoolExecutor(max_workers=WORKERS) as pool:
         rows = list(pool.map(prior_row, *zip(*jobs, strict=True)))
     write_csv("tuning_prior.csv", rows)
-    best = max(PRIOR_VARIANTS, key=lambda s: np.median([r["snr_p"] for r in rows
-                                                       if r["clipped"] == s.clipped and r["order"] == s.order]))
-    med = float(np.median([r["snr_p"] for r in rows if r["clipped"] == best.clipped and r["order"] == best.order]))
-    PRIOR_FILE.write_text(json.dumps({"clipped": best.clipped, "order": best.order, "median_snr_p": med}, indent=1),
-                          encoding="utf8")
+
+    def median_snr(spec) -> float:
+        return float(np.median([r["snr_p"] for r in rows
+                                if (r["clipped"], r["order"], r["lost"]) == (spec.clipped, spec.order, spec.lost)]))
+
+    best = max(PRIOR_VARIANTS, key=median_snr)
+    PRIOR_FILE.write_text(json.dumps({"clipped": best.clipped, "order": best.order, "lost": best.lost,
+                                      "median_snr_p": median_snr(best)}, indent=1), encoding="utf8")
 
 
 def write_csv(name: str, rows: list[dict]) -> None:

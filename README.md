@@ -35,7 +35,7 @@ Code and stored results for the numerical experiments of the paper
 | Fig. 3 | in `experiments/speech`: `python figures.py` | `results/speech/figures/fig_speech_wave.pdf` |
 | Listening page | in `experiments/speech`: `python listening.py` (WAV files) | `docs/` |
 
-The parameters of Algorithm 1 for speech were chosen by `experiments/speech/tune.py` on the two tuning recordings.
+The two degradation levels were chosen by `experiments/speech/pilot_levels.py` (stages 1 and 2, written to `results/speech/pilot_levels*.csv`), and the prior estimate and the parameters of Algorithm 1 by `experiments/speech/tune.py`, all on the two tuning recordings.
 
 ## Reproducing the paper
 

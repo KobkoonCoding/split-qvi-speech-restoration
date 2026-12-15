@@ -1,6 +1,6 @@
 """Listening page for the four evaluation problems: WAV files (8 kHz, 16 bit) of the clean, observed, prior
 (autoregressive) and restored signals (Algorithm 1's limit P_Omega(a) from that prior), and
-listening/site/index.html with one section per problem (anchors male-mild, male-severe, female-mild, female-severe,
+listening/site/index.html with one section per problem (anchors male-moderate, male-severe, female-moderate, female-severe,
 which the paper's \\playlink commands point to). Speech from LibriSpeech test-clean, CC BY 4.0 (Panayotov et al. 2015).
 
 Run: python -X utf8 listening.py
@@ -46,7 +46,7 @@ def main() -> None:
             "section{margin-bottom:2em}</style></head><body>"
             "<h1>Speech restoration with a golden ratio hybrid projection algorithm: listening examples</h1>"
             "<p>Speech from the LibriSpeech test-clean corpus (CC BY 4.0), resampled to 8 kHz, passed through a two-tap "
-            "channel, clipped and hit by 20 ms packet loss. Mild level: 2% of the samples clipped and 5% of the packets "
+            "channel, clipped and hit by 20 ms packet loss. Moderate level: 2% of the samples clipped and 5% of the packets "
             "lost; severe level: 5% and 10%.</p>" + "".join(sections) + "</body></html>")
     (SITE / "index.html").write_text(html, encoding="utf8")
     print(f"wrote {SITE} with {len(rows)} problems")

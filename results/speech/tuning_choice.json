@@ -3,7 +3,7 @@
  "sigma": 0.5,
  "delta": 0.5,
  "scale_factor": 0.3,
- "median_calls_1e-3": 5628.0,
- "median_calls_1e-2": 564.0,
+ "median_calls_1e-3": 3426.0,
+ "median_calls_1e-2": 270.0,
  "criterion": "median over the tuning instances of the operator evaluations to reach ||x_n - p|| <= 1e-3 ||a - p|| (budget 10000; ties: the same at 1e-2, then grid order); c = 1/phi fixed"
 }

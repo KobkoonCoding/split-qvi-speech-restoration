@@ -5,9 +5,11 @@ spline or by least-squares autoregressive (AR) interpolation (Janssen, Veldhuis 
 317-330); the estimate is not moved to the clipping level, so it need not satisfy the clipping constraints. The third
 option declips the recorded signal by A-SPADE (spade.py; Kitic, Bertin and Gribonval 2015), with the lost samples
 unconstrained.
-Lost packets: the recorded estimate is passed through the inverse filter, and each gap together with the samples after
-it that still depend on the gap is filled by AR interpolation of the speech signal. The result is limited to the
-amplitude bound.
+Lost samples ("speech", default): the recorded estimate is passed through the inverse filter, and each gap together
+with the samples after it that still depend on the gap is filled by AR interpolation of the speech signal.
+Lost samples ("recorded"): the lost samples of the recorded signal are interpolated together with the clipped ones, and
+the result is passed through the inverse filter.
+The result is limited to the amplitude bound.
 """
 from __future__ import annotations
 
@@ -28,6 +30,7 @@ class PriorSpec:
     order: int = 32  # AR order
     context: int = 400  # samples on each side used to fit the AR model
     tolerance: float = 1e-3  # a sample after a gap is filled while the gap affects it by more than this share
+    lost: str = "speech"  # "speech" or "recorded": the domain in which the lost samples are interpolated
 
 
 def _runs(mask: np.ndarray) -> list[tuple[int, int]]:
@@ -93,24 +96,31 @@ def gap_tails(obs: Observation, tolerance: float) -> np.ndarray:
 
 
 def recorded_estimate(obs: Observation, spec: PriorSpec) -> np.ndarray:
-    """The recorded signal with its clipped samples interpolated; 0 on the lost samples."""
+    """The recorded signal with its clipped samples interpolated; 0 on the lost samples unless spec.lost == "recorded",
+    in which case the lost samples are interpolated as well."""
     clipped = obs.high | obs.low
+    fill = clipped | ~obs.received if spec.lost == "recorded" else clipped
     if spec.clipped == "spline":
         out = obs.y.copy()
         idx = np.flatnonzero(obs.unclipped)
-        out[clipped] = CubicSpline(idx, obs.y[idx])(np.flatnonzero(clipped))
+        out[fill] = CubicSpline(idx, obs.y[idx])(np.flatnonzero(fill))
     elif spec.clipped == "ar":
         out = ar_fill(obs.y, clipped | ~obs.received, spec.order, spec.context)
     elif spec.clipped == "spade":
         out, _ = spade.declip(obs.y, obs.unclipped, obs.high, obs.low, obs.tau)
     else:
         raise ValueError(f"unknown clipped-sample estimate {spec.clipped!r}")
-    out[~obs.received] = 0.0
+    if spec.lost != "recorded":
+        out[~obs.received] = 0.0
     return out
 
 
 def anchor(obs: Observation, spec: PriorSpec) -> np.ndarray:
+    if spec.lost not in ("speech", "recorded"):
+        raise ValueError(f"unknown domain for the lost samples {spec.lost!r}")
     speech = obs.filter.inverse(recorded_estimate(obs, spec))
+    if spec.lost == "recorded":
+        return np.clip(speech, -AMPLITUDE, AMPLITUDE)
     unknown = gap_tails(obs, spec.tolerance)
     filled = ar_fill(np.where(unknown, 0.0, speech), unknown, spec.order, spec.context)
     return np.clip(filled, -AMPLITUDE, AMPLITUDE)

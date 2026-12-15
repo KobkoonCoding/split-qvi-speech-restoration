@@ -17,11 +17,11 @@ LS_ROWS = ("least_squares", "least_squares_spade")
 BASELINES = (("observed", "Observed"), ("min_energy", "$P_\\Omega(0)$"),
              ("least_squares", "LS declipping, AR concealment"),
              ("least_squares_spade", "LS declipping, A-SPADE concealment"))
-LEVEL_NAME = {"mild": "Mild", "severe": "Severe"}
+LEVEL_NAME = {"moderate": "Moderate", "severe": "Severe"}
 
 
 def _ordered(role: str = "evaluation") -> list:
-    return sorted(instances(role), key=lambda inst: (inst.level != "mild", inst.recording.speaker))
+    return sorted(instances(role), key=lambda inst: (inst.level != "moderate", inst.recording.speaker))
 
 
 def _row(rows: list[dict], name: str, signal: str, prior: str = "") -> dict:
@@ -43,7 +43,7 @@ def priors_table(rows: list[dict], fmt, bold, speaker_label) -> str:
     lines = table_rows(rows)
     best = [max(float(cells[j]["snr"]) for _, cells in lines) for j in range(len(order))]
     head = ["\\begin{tabular}{@{}l" + "c" * len(order) + "@{}}", "\\toprule",
-            " & " + " & ".join(f"\\multicolumn{{2}}{{c}}{{{LEVEL_NAME[lv]}}}" for lv in ("mild", "severe")) + "\\\\",
+            " & " + " & ".join(f"\\multicolumn{{2}}{{c}}{{{LEVEL_NAME[lv]}}}" for lv in ("moderate", "severe")) + "\\\\",
             "\\cmidrule(lr){2-3}\\cmidrule(l){4-5}",
             "Signal & " + " & ".join(speaker_label(inst) for inst in order) + "\\\\", "\\midrule"]
     body = []
@@ -133,7 +133,7 @@ def snr_table(rows: list[dict], fmt, bold, speaker_label) -> str:
     lines = [(label, _values(rows, order, signal, prior)) for signal, prior, label in SNR_ROWS]
     best = np.max([vals for _, vals in lines], axis=0)
     head = ["\\begin{tabular}{@{}l" + "c" * len(order) + "@{}}", "\\toprule",
-            " & " + " & ".join(f"\\multicolumn{{2}}{{c}}{{{LEVEL_NAME[lv]}}}" for lv in ("mild", "severe")) + "\\\\",
+            " & " + " & ".join(f"\\multicolumn{{2}}{{c}}{{{LEVEL_NAME[lv]}}}" for lv in ("moderate", "severe")) + "\\\\",
             "\\cmidrule(lr){2-3}\\cmidrule(l){4-5}",
             "Signal & " + " & ".join(speaker_label(inst) for inst in order) + "\\\\", "\\midrule"]
     body = [f"{label} & " + " & ".join(bold(fmt(v)) if v == best[j] else fmt(v) for j, v in enumerate(vals)) + "\\\\"
@@ -147,5 +147,12 @@ def snr_numbers(rows: list[dict], fmt, macro) -> str:
     alg = _values(rows, order, "alg1", "ar")
     over_obs = alg - _values(rows, order, "observed")
     over_prior = alg - _values(rows, order, "prior", "ar")
+    min_energy = _values(rows, order, "min_energy")
+    min_energy_over_obs = min_energy - _values(rows, order, "observed")
+    over_min_energy = alg - min_energy
     return "\n".join([macro("SpSnrObsGainMin", fmt(over_obs.min())), macro("SpSnrObsGainMax", fmt(over_obs.max())),
-                      macro("SpSnrPriorGainMin", fmt(over_prior.min())), macro("SpSnrPriorGainMax", fmt(over_prior.max()))]) + "\n"
+                      macro("SpSnrPriorGainMin", fmt(over_prior.min())), macro("SpSnrPriorGainMax", fmt(over_prior.max())),
+                      macro("SpSnrMinEnergyGainMin", fmt(min_energy_over_obs.min())),
+                      macro("SpSnrMinEnergyGainMax", fmt(min_energy_over_obs.max())),
+                      macro("SpSnrOverMinEnergyMin", fmt(over_min_energy.min())),
+                      macro("SpSnrOverMinEnergyMax", fmt(over_min_energy.max()))]) + "\n"

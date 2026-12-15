@@ -17,7 +17,7 @@ import tables_priors
 
 SIGNALS = (("observed", "Observed"), ("prior", "Prior $a$"), ("min_energy", "$P_\\Omega(0)$"),
            ("least_squares", "LS declip."), ("restored", "Restored $p$"))
-LEVEL_NAME = {"mild": "Mild", "severe": "Severe"}
+LEVEL_NAME = {"moderate": "Moderate", "severe": "Severe"}
 
 
 def read(name: str) -> list[dict]:
@@ -297,7 +297,7 @@ def competitor_numbers(competitors: list[dict]) -> str:
             lines += [macro(f"SpCmp{short}{LEVEL_NAME[level]}", str(ours_smaller)),
                       macro(f"SpCmp{short}{LEVEL_NAME[level]}Rev", str(theirs_smaller)),
                       macro(f"SpCmp{short}{LEVEL_NAME[level]}Total", str(total))]
-        parts.append(f"{counts[0][0]} of {counts[0][1]} at the mild level and {counts[1][0]} of {counts[1][1]} at the "
+        parts.append(f"{counts[0][0]} of {counts[0][1]} at the moderate level and {counts[1][0]} of {counts[1][1]} at the "
                      f"severe level for {label}")
     if total_ours == total_all:
         per = WORDS.get(total_all // (len(COMPETITORS[1:]) * len(LEVELS)), "")

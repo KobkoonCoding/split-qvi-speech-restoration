@@ -90,14 +90,19 @@ def waveforms() -> None:
     for ax, inst, tag in zip(axes, chosen, "ab", strict=True):
         loaded = load(inst)
         sig = np.load(CACHE / f"signals_{inst.name}.npz")
-        width = 480
+        interleaved = loaded.obs.spec.packet == 1
+        width = 240 if interleaved else 480
         s = excerpt_start(loaded.obs, width)
         t = np.arange(s, s + width) / 8.0  # ms
-        for start, stop in _runs(~loaded.obs.received[s : s + width]):
-            ax.axvspan(t[start], t[stop - 1], color="0.88", lw=0)
+        peak = np.max(np.abs(sig["clean"][s:s + width]))
+        if interleaved:
+            lost = np.flatnonzero(~loaded.obs.received[s : s + width])
+            ax.plot(t[lost], np.full(lost.size, 0.97 * peak), "|", color="0.5", ms=4, label="lost sample")
+        else:
+            for start, stop in _runs(~loaded.obs.received[s : s + width]):
+                ax.axvspan(t[start], t[stop - 1], color="0.88", lw=0)
         clipped = np.flatnonzero((loaded.obs.high | loaded.obs.low)[s : s + width])
-        ax.plot(t[clipped], np.full(clipped.size, -0.97 * np.max(np.abs(sig["clean"][s:s + width]))), "|", color="C1",
-                ms=4, label="clipped sample")
+        ax.plot(t[clipped], np.full(clipped.size, -0.97 * peak), "|", color="C1", ms=4, label="clipped sample")
         ax.plot(t, sig["clean"][s:s + width], color="k", lw=1.2, label="clean")
         ax.plot(t, sig["observed"][s:s + width], color="C3", lw=0.8, label="observed")
         ax.plot(t, sig["prior"][s:s + width], color="C2", lw=0.8, ls="--", label="prior $a$")
@@ -105,9 +110,10 @@ def waveforms() -> None:
         ax.set_title(f"({tag}) {label(inst)}")
         ax.set_xlabel("time (ms)")
     handles, names = axes[0].get_legend_handles_labels()
-    handles.append(plt.Rectangle((0, 0), 1, 1, color="0.88"))
-    names.append("lost packet")
-    fig.legend(handles, names, loc="upper center", ncol=6, frameon=False, bbox_to_anchor=(0.5, 1.0))
+    if load(chosen[0]).obs.spec.packet > 1:
+        handles.append(plt.Rectangle((0, 0), 1, 1, color="0.88"))
+        names.append("lost packet")
+    fig.legend(handles, names, loc="upper center", ncol=7, frameon=False, bbox_to_anchor=(0.5, 1.0))
     fig.tight_layout(rect=(0, 0, 1, 0.94))
     fig.savefig(FIGS / "fig_speech_wave.pdf")
     plt.close(fig)
@@ -136,7 +142,7 @@ def spectrograms() -> None:
                       vmax=-30, rasterized=True)
         ax.set_title(f"({tag}) {name}")
         ax.set_xlabel("time (s)")
-        for a, b in _runs(lost):
+        for a, b in _runs(lost) if load(inst).obs.spec.packet > 1 else []:
             ax.add_patch(plt.Rectangle((a / 8000, 0.03), (b - a) / 8000, 3.94, fill=False, ec="w", lw=1.2, ls="--"))
         ax.set_ylim(0, 4)
     axes[0].set_ylabel("frequency (kHz)")

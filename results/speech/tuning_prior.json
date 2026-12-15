@@ -1,5 +1,6 @@
 {
  "clipped": "ar",
- "order": 32,
- "median_snr_p": 9.340481960246736
+ "order": 16,
+ "lost": "recorded",
+ "median_snr_p": 10.280562212906833
 }
