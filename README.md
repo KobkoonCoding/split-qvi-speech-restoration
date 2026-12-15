@@ -4,8 +4,6 @@ Code and stored results for the numerical experiments of the paper
 
 > Vahid Darvish, Kobkoon Janngam and Suthep Suantai, *A Self-Adaptive Golden Ratio Hybrid Projection Algorithm for Split Quasi-Variational Inequalities with Multiple Output Sets and Non-Lipschitz Pseudomonotone Operators*.
 
-**Archived code:** <https://doi.org/10.5281/zenodo.25220861>
-
 **Listening examples:** <https://kobkooncoding.github.io/split-qvi-speech-restoration/>
 
 ## Contents
@@ -51,9 +49,20 @@ python -m pytest
 The speech scripts are run from `experiments/speech` (for example `python run_all.py --with-competitors`). The
 recordings are read from `data/LibriSpeech`; another copy of the corpus can be used by setting `LIBRISPEECH_ROOT`.
 
-## Data and license
+## Data
 
-The speech recordings are taken from the `test-clean` subset of the
-[LibriSpeech ASR corpus](https://www.openslr.org/12) (OpenSLR resource 12) by Vassil Panayotov, Guoguo Chen, Daniel
-Povey and Sanjeev Khudanpur, which is licensed under CC BY 4.0. The audio files in `data/` and `docs/` are shared under
-the same license. The code is licensed under the MIT license (`LICENSE`).
+`data/LibriSpeech` holds four utterances of the test-clean subset of [LibriSpeech](https://www.openslr.org/12) in their original form. Two (speakers 2830 and 3575) are the test recordings of Section 7.3, and two (speakers 5105 and 3729) were used to choose the parameters of Algorithm 1. `sqvi/speech/data.py` resamples them to 8 kHz and scales them to the peak value 0.95.
+
+V. Panayotov, G. Chen, D. Povey and S. Khudanpur, "Librispeech: an ASR corpus based on public domain audio books," Proc. IEEE ICASSP 2015, pp. 5206–5210, [doi:10.1109/ICASSP.2015.7178964](https://doi.org/10.1109/ICASSP.2015.7178964).
+
+## Software
+
+The results were computed with the package versions in `requirements.txt`, and each run used one thread. On another machine, the numbers of evaluations may differ slightly because of rounding.
+
+## Citation
+
+Please cite the paper and the archived code: V. Darvish, K. Janngam and S. Suantai, *split-qvi-speech-restoration*, Zenodo, 2026, [doi:10.5281/zenodo.25220861](https://doi.org/10.5281/zenodo.25220861).
+
+## License
+
+The code is under the MIT license (`LICENSE`). The recordings in `data/` and the audio files in `docs/` are derived from LibriSpeech and are under the [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) license. The changes made to them are described on the listening page.
