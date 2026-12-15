@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the paper and the archived code."
+title: "split-qvi-speech-restoration: code and data for 'A Self-Adaptive Golden Ratio Hybrid Projection Algorithm for Split Quasi-Variational Inequalities with Multiple Output Sets and Non-Lipschitz Pseudomonotone Operators'"
+version: 1.0.0
+repository-code: "https://github.com/KobkoonCoding/split-qvi-speech-restoration"
+date-released: 2026-12-15
+type: software
+license: MIT
+authors:
+  - family-names: Darvish
+    given-names: Vahid
+    affiliation: "Department of Mathematics and Statistics, Nanjing University of Information Science and Technology"
+  - family-names: Janngam
+    given-names: Kobkoon
+    affiliation: "Department of Mathematics, Faculty of Science, and Office of Research Administration, Chiang Mai University"
+    orcid: "https://orcid.org/0009-0003-9196-5018"
+  - family-names: Suantai
+    given-names: Suthep
+    affiliation: "Research Center in Optimization and Computational Intelligence for Big Data Prediction, Department of Mathematics, Faculty of Science, Chiang Mai University"
+    orcid: "https://orcid.org/0000-0002-4478-1422"
+keywords:
+  - split quasi-variational inequality
+  - golden ratio algorithm
+  - hybrid projection
+  - pseudomonotone operator
+  - speech restoration
+  - Python

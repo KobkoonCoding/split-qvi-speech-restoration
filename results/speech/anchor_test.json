@@ -1,0 +1,8 @@
+{
+ "snr_p": 9.340481960246736,
+ "si_sdr_p": 9.088729043536315,
+ "snr_ls_anchor": 9.023320151794643,
+ "si_sdr_ls_anchor": 8.622554102499251,
+ "adopt_ls_anchor": false,
+ "rule": "adopt only if both medians improve"
+}

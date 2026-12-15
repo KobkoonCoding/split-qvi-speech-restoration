@@ -1,0 +1,17 @@
+\begin{tabular}{p{0.38\linewidth}p{0.27\linewidth}p{0.27\linewidth}}
+\toprule
+Property & Example~\ref{ex:rn} ($n=40$) & Example~\ref{ex:l2} \\
+\midrule
+\raggedright $\|D_i\|$ & \raggedright 1.5, 0.6, 2.0 & \raggedright 3, 1.5 \tabularnewline
+\raggedright smallest singular value of $B_i$ & \raggedright 0.50, 0.41, 1.00 & \raggedright $\ge 1$, 0.50 \tabularnewline
+\raggedright pair with $\langle\mathcal F_i(x)-\mathcal F_i(y),x-y\rangle<0$ & \raggedright $-9.80$, $-4.83$, $-3.11$ & \raggedright $-0.002$ ($i=0$) \tabularnewline
+\raggedright pseudomonotonicity tests (violations) & \raggedright 60\,000 (0) & \raggedright 40\,000 (0) \tabularnewline
+\raggedright growth of the difference quotient as $s$ decreases & \raggedright $1.0\times10^{4}$ ($s=10^{-2}\to10^{-10}$, rate $s^{-1/2}$) & \raggedright $7.2\times10^{3}$ (largest quotient on $[s,2s]$, $s=10^{-2}\to10^{-6}$, rate $s^{-1}$) \tabularnewline
+\raggedright $\|\mathcal F_0(v_k)\|/\|\mathcal F_0(v)\|$, $v_k\rightharpoonup v$ in $C_0$, $k\le128$, $M=8192$ ($=1/3$ in $L^2$) & \raggedright -- & \raggedright 0.333 \tabularnewline
+\raggedright distance to $\zeta\mathbf 1$ of the pair $(v_s,v_{s,k})$ with factor ratio 3, $s=10^{-6}$ & \raggedright -- & \raggedright $2.0\times10^{-3}$ \tabularnewline
+\raggedright rows of $\Omega$ active at $p$ & \raggedright 37 of 72 & \raggedright 3 of 4; $|v_0|=2$ on 9.5\,\% of $[0,1]$ \tabularnewline
+\raggedright coordinates with $\mathcal F_i(B_iA_ip-b_i)\ne0$ on $\partial C_i$ & \raggedright 9 & \raggedright 1 \tabularnewline
+\raggedright distance between two computations of $p$ & \raggedright $3.8\times10^{-7}$ (OSQP, dual) & \raggedright $1.6\times10^{-15}$ (OSQP, KKT; $M=8192$) \tabularnewline
+\raggedright KKT multipliers: mesh $M=8192$ against $L^2$ & \raggedright -- & \raggedright $8.4\times10^{-9}$ \tabularnewline
+\bottomrule
+\end{tabular}

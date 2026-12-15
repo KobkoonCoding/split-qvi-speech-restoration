@@ -1,0 +1,36 @@
+% Written by experiments/competitors/make_param_table.py; do not edit.
+\small
+\begin{tabular}{@{}p{0.20\linewidth}p{0.60\linewidth}p{0.13\linewidth}@{}}
+\toprule
+Method & Parameter values & Source \\
+\midrule
+\raggedright Algorithm 1 & \raggedright Examples (fixed in advance, not tuned): $\bar\lambda=1$, $\sigma=0.5$, $\delta=0.5$, $c=1/\phi$ & \raggedright this paper \tabularnewline
+ & \raggedright Speech (chosen on two recordings of other speakers): $\bar\lambda=0.5$, $\sigma=0.5$, $\delta=0.5$, $c=1/\phi$ & \raggedright this paper \tabularnewline
+\midrule
+\raggedright Thuy and Toan \cite{thuytoan} (TT) & \raggedright $\lambda_{j,1}=1$, $\theta=0.5$, $\mu=1.3$, $\tau=0.9$, $\nu=0.9$, $\xi_k=0.99$, $a_j=0.96$, $a_{j,k}=1/(3k+1)^3$, $\rho_{j,k}=1/(k^5+1)$, $\alpha_k=1/(10(k+1))$, $\eta_k=1/(k+1)^2$ & \raggedright Ex. 4.1 \tabularnewline
+ & \raggedright $\delta_{0,k}=N/(N+1)$, $\delta_{1,k}=2/(N+1)^2$, $\delta_{j,k}=1/(N+1)^2$ $(j\ge2)$\textsuperscript{\S} & \raggedright Ex. 4.1 \tabularnewline
+ & \raggedright $\theta_k=\delta_k=\hat\theta_k$\textsuperscript{\textdaggerdbl} & \raggedright Alg. 3.1 \tabularnewline
+\midrule
+\raggedright Alakoya and Mewomo \cite{alakoya1} (AM1) & \raggedright $\alpha_n=1/(2n+3)$, $\epsilon_n=1/(2n+3)^3$, $\xi_n=(1-\alpha_n)/2$, $\theta=0.99$, $\lambda_{1,i}=i+1.2$, $c_i=0.97$, $\phi_i=0.98$, $k_i=1.96$, $\rho_{n,i}=10/n^2$, $\delta_{n,i}=1/(N+1)$\textsuperscript{\S} & \raggedright Sect. 6 \tabularnewline
+ & \raggedright $c_{n,i}=15/n^{0.1}$\textsuperscript{\textdagger} & \raggedright Exp. 6.6 \tabularnewline
+ & \raggedright $\phi_{n,i}=3/(n+1)$\textsuperscript{\textdagger} & \raggedright Exp. 6.5 \tabularnewline
+ & \raggedright $k_{n,i}=2/(n+1)$\textsuperscript{\textdagger} & \raggedright Exp. 6.7 \tabularnewline
+ & \raggedright $\theta_n=\hat\theta_n$\textsuperscript{\textdaggerdbl} & \raggedright Alg. 3.1 \tabularnewline
+\midrule
+\raggedright Alakoya and Mewomo \cite{alakoya2} (AM2) & \raggedright $\alpha_n=1/(3n+2)$, $\epsilon_n=5/(3n+2)^3$, $\xi_n=(n+1)/(2n+1)$, $\theta=1.5$, $\lambda_{1,i}=i+1.25$, $c_i=0.1$, $\phi_i=0.2$, $\rho_{n,i}=50/n^2$, $\delta_{n,i}=1/(N+1)$\textsuperscript{\S} & \raggedright Sect. 6 \tabularnewline
+ & \raggedright $c_{n,i}=0$\textsuperscript{\textdagger} & \raggedright Exp. 1--3 \tabularnewline
+ & \raggedright $\phi_{n,i}=0$\textsuperscript{\textdagger} & \raggedright --- \tabularnewline
+ & \raggedright $\theta_n=\hat\theta_n$\textsuperscript{\textdaggerdbl} & \raggedright Alg. 1 \tabularnewline
+\midrule
+\raggedright Agwu et al.\ \cite{agwu} (ASU) & \raggedright $\alpha_n=1/(2n+1)^{0.5}$, $\epsilon_n=7/n^{1.1}$, $\xi_n=0.8-\alpha_n$, $\theta=1.5$, $\sigma=1.5$, $\mu_{1,i}=i+1.25$, $\varpi_i=0.1$, $\nu_i=0.2$, $\rho_{n,i}=50/n^2$\textsuperscript{\S}, $\delta_{n,i}=0.25$ & \raggedright Exp. 1--3 \tabularnewline
+ & \raggedright $\varpi_{n,i}=0$\textsuperscript{\textdagger} & \raggedright Exp. 1--3 \tabularnewline
+ & \raggedright $\nu_{n,i}=0$\textsuperscript{\textdagger} & \raggedright --- \tabularnewline
+ & \raggedright $\delta_n=\epsilon_n$\textsuperscript{\S} & \raggedright --- \tabularnewline
+ & \raggedright $\theta_n=\hat\theta_n$, $\sigma_n=\hat\sigma_n$\textsuperscript{\textdaggerdbl} & \raggedright Alg. 3.1 \tabularnewline
+\bottomrule
+\end{tabular}
+
+\par\smallskip
+\begin{minipage}{0.95\linewidth}\footnotesize
+\textsuperscript{\textdagger}Not stated for the main numerical example. The first value listed in the paper is used, otherwise zero. \textsuperscript{\textdaggerdbl}The method allows any admissible value up to this bound (for \cite{thuytoan}, $0<\delta_k\le\theta_k\le\hat\theta_k$). Here $\hat\theta_n$ and $\hat\sigma_n$ are the bounds defined in the cited paper. \textsuperscript{\S}In \cite{thuytoan}, the weights $\delta_{j,k}$ are stated for $N=10$, and these formulas reproduce them. In \cite{alakoya1,alakoya2}, the weights $\delta_{n,i}=1/(N+1)$ are stated as $1/5$ for $N=4$ and $1/6$ for $N=5$. In \cite{agwu}, the bound $\delta_n$ is not stated and is taken equal to $\epsilon_n$, and the sequence $\rho_{n,i}$ is denoted by $\phi_{n,i}$. For the four compared methods, $N$ is the number of output sets of the problem given to the method.
+\end{minipage}

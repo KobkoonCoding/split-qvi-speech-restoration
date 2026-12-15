@@ -1,0 +1,16 @@
+{
+ "iterations": 20000,
+ "spade": {
+  "window": 1488,
+  "hop": 372,
+  "redundancy": 2,
+  "step": 1,
+  "every": 1,
+  "epsilon": 0.1
+ },
+ "priors": {
+  "spline": "spline",
+  "ar": "ar",
+  "aspade": "spade"
+ }
+}

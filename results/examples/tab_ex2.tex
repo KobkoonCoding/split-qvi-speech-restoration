@@ -1,0 +1,19 @@
+\begin{tabular}{rlrrrrrr}
+\toprule
+$M$ & $c$ & $\|p_h-p\|$ & evaluations & \multicolumn{3}{c}{$\|x_k-p_h\|/\|p_h\|$ after $E$ evaluations} & bound \\
+\cmidrule(lr){5-7}
+ & & & per iteration & $E=10^{4}$ & $E=10^{5}$ & $E=3\times10^{5}$ & ratio \\
+\midrule
+128 & $c=1/\phi$ & $5.1\times10^{-3}$ & 12.2 & $4.3\times10^{-3}$ & $6.6\times10^{-4}$ & $1.8\times10^{-4}$ & 0.027 \\
+ & $c=0$ &  & 12.0 & $4.9\times10^{-3}$ & $6.8\times10^{-4}$ & $3.2\times10^{-4}$ & 0.060 \\
+\addlinespace
+512 & $c=1/\phi$ & $1.3\times10^{-3}$ & 12.1 & $5.9\times10^{-3}$ & $5.6\times10^{-4}$ & $2.7\times10^{-4}$ & 0.027 \\
+ & $c=0$ &  & 12.0 & $7.0\times10^{-3}$ & $7.7\times10^{-4}$ & $3.2\times10^{-4}$ & 0.060 \\
+\addlinespace
+2048 & $c=1/\phi$ & $3.2\times10^{-4}$ & 12.2 & $5.9\times10^{-3}$ & $6.5\times10^{-4}$ & $2.8\times10^{-4}$ & 0.027 \\
+ & $c=0$ &  & 11.9 & $4.8\times10^{-3}$ & $8.1\times10^{-4}$ & $3.3\times10^{-4}$ & 0.060 \\
+\addlinespace
+8192 & $c=1/\phi$ & $7.9\times10^{-5}$ & 12.2 & $7.8\times10^{-3}$ & $7.1\times10^{-4}$ & $2.1\times10^{-4}$ & 0.027 \\
+ & $c=0$ &  & 11.9 & $6.7\times10^{-3}$ & $8.6\times10^{-4}$ & $2.6\times10^{-4}$ & 0.060 \\
+\bottomrule
+\end{tabular}
