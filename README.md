@@ -2,7 +2,7 @@
 
 Code and stored results for the numerical experiments of the paper
 
-> Vahid Darvish, Kobkoon Janngam and Suthep Suantai, *A Self-Adaptive Golden Ratio Hybrid Projection Algorithm for Split Quasi-Variational Inequalities with Multiple Output Sets and Non-Lipschitz Pseudomonotone Operators*.
+> Vahid Darvish, Kobkoon Janngam and Suthep Suantai, *A Golden Ratio Hybrid Projection Algorithm for Split Quasi-Variational Inequalities with Non-Lipschitz Pseudomonotone Operators and Its Application to Speech Restoration*.
 
 **Listening examples:** <https://kobkooncoding.github.io/split-qvi-speech-restoration/>
 

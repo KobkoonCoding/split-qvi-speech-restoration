@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite the paper and the archived code."
-title: "split-qvi-speech-restoration: code and data for 'A Self-Adaptive Golden Ratio Hybrid Projection Algorithm for Split Quasi-Variational Inequalities with Multiple Output Sets and Non-Lipschitz Pseudomonotone Operators'"
-version: 1.1.1
+title: "split-qvi-speech-restoration: code and data for 'A Golden Ratio Hybrid Projection Algorithm for Split Quasi-Variational Inequalities with Non-Lipschitz Pseudomonotone Operators and Its Application to Speech Restoration'"
+version: 1.1.2
 doi: 10.5281/zenodo.25220861
 repository-code: "https://github.com/KobkoonCoding/split-qvi-speech-restoration"
 date-released: 2026-12-15
